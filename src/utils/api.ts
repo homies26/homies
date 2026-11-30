@@ -8,6 +8,7 @@ import type {
   ProjectItem,
   UploadedMediaInfo,
 } from '../types/portfolio';
+import { STATIC_PORTFOLIO_DATA } from '../data/portfolioData';
 
 async function parseJsonResponse<T>(res: Response): Promise<T> {
   const payload = await res.json().catch(() => ({}));
@@ -18,8 +19,15 @@ async function parseJsonResponse<T>(res: Response): Promise<T> {
 }
 
 export async function fetchAuthStatus(): Promise<AuthStatus> {
-  const res = await fetch('/api/auth/status', { cache: 'no-store', credentials: 'include' });
-  return parseJsonResponse<AuthStatus>(res);
+  try {
+    const res = await fetch('/api/auth/status', { cache: 'no-store', credentials: 'include' });
+    if (!res.ok) {
+      return { configured: true, authenticated: false };
+    }
+    return parseJsonResponse<AuthStatus>(res);
+  } catch {
+    return { configured: true, authenticated: false };
+  }
 }
 
 export async function setupAdminPasscode(passcode: string): Promise<AuthStatus> {
@@ -51,8 +59,15 @@ export async function logoutAdmin(): Promise<void> {
 }
 
 export async function fetchPortfolio(): Promise<PortfolioData> {
-  const res = await fetch('/api/portfolio', { cache: 'no-store' });
-  return parseJsonResponse<PortfolioData>(res);
+  try {
+    const res = await fetch('/api/portfolio', { cache: 'no-store' });
+    if (!res.ok) {
+      return STATIC_PORTFOLIO_DATA;
+    }
+    return parseJsonResponse<PortfolioData>(res);
+  } catch {
+    return STATIC_PORTFOLIO_DATA;
+  }
 }
 
 export async function fetchInquiries(): Promise<InquiryItem[]> {
