@@ -1,0 +1,47 @@
+[
+  {
+    "id": "inq-9fbbdca4",
+    "name": "dd",
+    "email": "ranjeetprjapati85@gmail.com",
+    "phone": "d",
+    "service": "d",
+    "message": "ddddd",
+    "createdAt": "2026-11-29T03:40:11.235Z"
+  },
+  {
+    "id": "inq-c8a0acd3",
+    "name": "Live Client Verification",
+    "email": "homiesvfx@gmail.com",
+    "phone": "+91 99999 88888",
+    "service": "YouTube Long-form & Shorts",
+    "message": "Testing the automated Formspree connection from localhost! This message should arrive directly in homiesvfx@gmail.com inbox.",
+    "createdAt": "2026-11-29T03:28:22.932Z"
+  },
+  {
+    "id": "inq-f70d54ac",
+    "name": "f",
+    "email": "ranjeetprjapati85@gmail.com",
+    "phone": "f",
+    "service": "IRL",
+    "message": "f",
+    "createdAt": "2026-11-29T03:17:03.101Z"
+  },
+  {
+    "id": "inq-7b6bfaf2",
+    "name": "ndnfdf",
+    "email": "ranjeetprjapati85@gmail.com",
+    "phone": "dfdfdf",
+    "service": "dfdfdf",
+    "message": "ddffdfd",
+    "createdAt": "2026-11-29T03:15:08.101Z"
+  },
+  {
+    "id": "inq-ce2c5eae",
+    "name": "Test Client (Agency)",
+    "email": "homiesvfx@gmail.com",
+    "phone": "+91 98765 43210",
+    "service": "Gaming & IRL Edits",
+    "message": "Hi Homies! This is a test inquiry from the portfolio contact form to verify inquiries and mail flow.",
+    "createdAt": "2026-11-29T03:06:11.929Z"
+  }
+]

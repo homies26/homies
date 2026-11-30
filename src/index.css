@@ -1,0 +1,111 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --bg-canvas: #ffffff;
+    --bg-surface: #f9f8fc;
+    --bg-track: #f3f1f8;
+    --bg-subtle: #f5f3fa;
+    --ink-primary: #0e0c14;
+    --ink-heading: #171422;
+    --ink-secondary: #484358;
+    --ink-muted: #746e85;
+    --accent: #6d28d9;
+    --accent-hover: #5b21b6;
+    --accent-soft: rgba(109, 40, 217, 0.1);
+    --accent-ring: rgba(109, 40, 217, 0.16);
+    --border-hairline: #eae6f3;
+    --border-input: #dfd9ed;
+    --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  html {
+    scroll-behavior: smooth;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    color: var(--ink-primary);
+    background-color: var(--bg-canvas);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--bg-canvas);
+    color: var(--ink-primary);
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background-color: rgba(109, 40, 217, 0.16);
+    color: var(--ink-primary);
+  }
+
+  input,
+  textarea,
+  select {
+    caret-color: var(--accent);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+}
+
+/* Custom sleek scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-surface);
+}
+
+::-webkit-scrollbar-thumb {
+  background: #d5cee6;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #b9add6;
+}
+
+.studio-scroll::-webkit-scrollbar-track {
+  background: #13111c;
+}
+
+.studio-scroll::-webkit-scrollbar-thumb {
+  background: #2f2a42;
+}
+
+.project-card-media {
+  transition: transform 0.38s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.project-card:hover .project-card-media {
+  transform: scale(1.035);
+}
+
+.project-card {
+  transition:
+    transform 0.32s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.32s cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 0.25s ease;
+}
+
+.project-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 14px 32px rgba(23, 20, 34, 0.08);
+  border-color: #d9d0ee;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .project-card,
+  .project-card-media {
+    transition: none;
+  }
+}
