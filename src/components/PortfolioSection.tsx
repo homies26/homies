@@ -39,6 +39,8 @@ function ProjectCard({
 }) {
   const isVertical = project.aspectRatio === '9:16';
   const videoRef = useRef<HTMLVideoElement>(null);
+  const [isHovered, setIsHovered] = useState(false);
+  const [isPlaying, setIsPlaying] = useState(false);
 
   useEffect(() => {
     const el = videoRef.current;
@@ -46,30 +48,50 @@ function ProjectCard({
     el.muted = !isUnmuted;
   }, [isUnmuted]);
 
+  // Play on hover or when centered in viewport on mobile/scroll
   useEffect(() => {
     const el = videoRef.current;
     if (!el) return;
-    el.muted = true;
+
+    if (isHovered) {
+      el.preload = 'auto';
+      el.play()
+        .then(() => setIsPlaying(true))
+        .catch(() => {});
+      return;
+    }
+
+    // Centered intersection observer with no preloading of offscreen videos
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (!el) return;
         if (entry.isIntersecting) {
-          el.play().catch(() => {});
+          el.preload = 'auto';
+          el.play()
+            .then(() => setIsPlaying(true))
+            .catch(() => {});
         } else {
           el.pause();
+          setIsPlaying(false);
         }
       },
-      { rootMargin: '280px 0px' }
+      { threshold: 0.65 }
     );
     observer.observe(el);
-    return () => observer.disconnect();
-  }, [project.videoUrl]);
+    return () => {
+      observer.disconnect();
+      el.pause();
+      setIsPlaying(false);
+    };
+  }, [project.videoUrl, isHovered]);
 
   return (
     <article className="group flex flex-col">
       <div
         role="button"
         tabIndex={0}
+        onMouseEnter={() => setIsHovered(true)}
+        onMouseLeave={() => setIsHovered(false)}
         onClick={() => onSelect(project)}
         onKeyDown={(e) => {
           if (e.key === 'Enter' || e.key === ' ') {
@@ -82,17 +104,29 @@ function ProjectCard({
         }`}
         aria-label={`Open ${project.title} (${project.category}, ${project.duration})`}
       >
-        {/* Continuous GIF-style video loop */}
+        {/* Fast-loading lightweight poster image */}
+        {project.thumbnailUrl && (
+          <img
+            src={project.thumbnailUrl}
+            alt={project.title}
+            loading="lazy"
+            decoding="async"
+            className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-300 ${
+              isPlaying ? 'opacity-0' : 'opacity-100'
+            }`}
+          />
+        )}
+
+        {/* Video stream with preload="none" so page load is instant */}
         <video
           ref={videoRef}
           key={project.videoUrl}
           src={project.videoUrl}
           poster={project.thumbnailUrl || undefined}
-          autoPlay
           loop
-          muted
+          muted={!isUnmuted}
           playsInline
-          preload="metadata"
+          preload="none"
           className="project-card-media h-full w-full object-cover"
         />
 
