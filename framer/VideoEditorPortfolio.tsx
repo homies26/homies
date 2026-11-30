@@ -475,7 +475,7 @@ export default function VideoEditorPortfolio(
     const {
         brandName = "homies.vfx",
         monogram = "HV",
-        logoImage = "",
+        logoImage = "https://files.catbox.moe/fcue5i.png",
         role = "Video Editor & Creative Storyteller",
         heroHeadline = "I CRAFT VIDEOS & STORIES THAT HOLD ATTENTION",
         positioning = "I don't just edit videos. I create engaging visual experiences through storytelling, pacing, creative ideas, and strong editing.",
