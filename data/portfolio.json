@@ -10,14 +10,14 @@
     "aboutParagraphs": [
       "With 1.5 years of hands-on video editing experience, I focus on turning raw footage into engaging stories that feel intentional from the very first second.",
       "While my core specialties are gaming videos, IRL content, and challenge-based edits, I can adapt to any editing format or custom video style you bring.",
-      "Beyond timeline assembly, I bring scriptwriting, creative direction, and social media workflow sense\u2014plus custom AI edits and visual sequences."
+      "Beyond timeline assembly, I bring scriptwriting, creative direction, and social media workflow sense—plus custom AI edits and visual sequences."
     ],
     "portraitUrl": "https://files.catbox.moe/k3b89x.jpg",
     "email": "homiesvfx@gmail.com",
     "instagramUrl": "https://www.instagram.com/homies.vfx/",
     "youtubeUrl": "",
     "xUrl": "https://x.com/editingHomies",
-    "turnaroundNote": "Share your brief and footage link \u2014 replies within 24\u201348 hours.",
+    "turnaroundNote": "Share your brief and footage link — replies within 24–48 hours.",
     "specialties": [
       "IRL content & street challenges",
       "Gaming video editing & montages",
@@ -25,9 +25,9 @@
       "Shorts & Reels retention cuts"
     ],
     "skills": [
-      "Video editing and storytelling \u2014 pacing, hooks, sound design, and narrative flow",
-      "Scriptwriting and creative direction \u2014 shaping concepts before the edit begins",
-      "Content creation and social media workflows \u2014 long-form YouTube and 9:16 vertical cuts",
+      "Video editing and storytelling — pacing, hooks, sound design, and narrative flow",
+      "Scriptwriting and creative direction — shaping concepts before the edit begins",
+      "Content creation and social media workflows — long-form YouTube and 9:16 vertical cuts",
       "AI editing and visual sequences integrated seamlessly into your timeline"
     ],
     "aiToolsNote": "Supporting tools in workflow: Google Veo, Seedance, and Runway used for AI edits and custom visual sequences inside full video edits.",
@@ -35,7 +35,7 @@
       {
         "id": "faq-1",
         "question": "What types of videos do you edit?",
-        "answer": "My core specialties are IRL content, gaming videos, challenge-based videos, AI edits, and short-form Shorts/Reels\u2014and I can edit any custom video format you need."
+        "answer": "My core specialties are IRL content, gaming videos, challenge-based videos, AI edits, and short-form Shorts/Reels—and I can edit any custom video format you need."
       },
       {
         "id": "faq-2",
@@ -56,19 +56,19 @@
   },
   "heroMedia": {
     "mode": "video",
-    "mediaUrl": "https://files.catbox.moe/hyqw91.mp4",
-    "sourceVideoUrl": "https://files.catbox.moe/hyqw91.mp4",
-    "posterUrl": "https://files.catbox.moe/iqa0zz.jpg",
+    "mediaUrl": "https://files.catbox.moe/8afc5n.mp4",
+    "sourceVideoUrl": "https://files.catbox.moe/8afc5n.mp4",
+    "posterUrl": "https://files.catbox.moe/ayc9k3.jpg",
     "aspectRatio": "16:9",
     "caption": "Video Editing Showreel",
     "clipStartSec": 0,
-    "clipDurationSec": 7.5,
+    "clipDurationSec": 9.1,
     "isSample": false
   },
   "projects": [
     {
       "id": "irl-04",
-      "title": "IRL Edit 01 \u00b7 1-Star vs 5-Star Parks",
+      "title": "IRL Edit 01 · 1-Star vs 5-Star Parks",
       "category": "IRL",
       "description": "Testing the planet's most extreme theme parks. Fast story hooks, sound design, and momentum.",
       "aspectRatio": "16:9",
@@ -81,7 +81,7 @@
     },
     {
       "id": "elevated-02",
-      "title": "IRL Edit 02 \u00b7 Stranger's Name Challenge",
+      "title": "IRL Edit 02 · Stranger's Name Challenge",
       "category": "IRL",
       "description": "Guessing strangers' names in the fewest attempts. High-retention street challenge with natural reaction pacing.",
       "aspectRatio": "16:9",
@@ -94,7 +94,7 @@
     },
     {
       "id": "irl-01",
-      "title": "IRL Edit 03 \u00b7 Luxury Flight Story",
+      "title": "IRL Edit 03 · Luxury Flight Story",
       "category": "IRL",
       "description": "Grounded business-class travel story balancing humor, pacing, and clean cinematic flow.",
       "aspectRatio": "16:9",
@@ -107,7 +107,7 @@
     },
     {
       "id": "irl-02",
-      "title": "IRL Edit 04 \u00b7 Adult Cruise Story",
+      "title": "IRL Edit 04 · Adult Cruise Story",
       "category": "IRL",
       "description": "Real-world creator travel documentary driven by sharp J-cuts and reaction timing.",
       "aspectRatio": "16:9",
@@ -120,7 +120,7 @@
     },
     {
       "id": "irl-03",
-      "title": "IRL Edit 05 \u00b7 Tokyo Capsule Hotel",
+      "title": "IRL Edit 05 · Tokyo Capsule Hotel",
       "category": "IRL",
       "description": "Tight observational Japan travel vlog keeping every single second engaging.",
       "aspectRatio": "16:9",
@@ -133,7 +133,7 @@
     },
     {
       "id": "irl-06",
-      "title": "IRL Edit 06 \u00b7 Most Dangerous Toys in the World",
+      "title": "IRL Edit 06 · Most Dangerous Toys in the World",
       "category": "IRL",
       "description": "Testing the world's most dangerous toys. High-energy retention intro, dynamic pacing, and punchy impact sound design.",
       "aspectRatio": "16:9",
@@ -145,8 +145,21 @@
       "createdAt": "2026-11-28T11:19:00.000Z"
     },
     {
+      "id": "irl-07",
+      "title": "IRL Edit 07 · I Tested AI Beds!",
+      "category": "IRL",
+      "description": "High-voltage intro hook & live race testing viral AI products—rapid stunt sizzle cuts, motion-tracked callouts, and human vs. robot dog comedy.",
+      "aspectRatio": "16:9",
+      "duration": "0:25",
+      "videoUrl": "https://files.catbox.moe/vqx0ci.mp4",
+      "thumbnailUrl": "https://files.catbox.moe/ameqil.jpg",
+      "previewGifUrl": "https://files.catbox.moe/gctcso.gif",
+      "isSample": false,
+      "createdAt": "2026-12-08T08:30:00.000Z"
+    },
+    {
       "id": "gaming-05",
-      "title": "Gaming Edit 01 \u00b7 Kinetic Clutch Highlights",
+      "title": "Gaming Edit 01 · Kinetic Clutch Highlights",
       "category": "Gaming",
       "description": "Fast-paced competitive montage featuring beat-synced gun taps, dynamic speed ramps, and impact sound design.",
       "aspectRatio": "16:9",
@@ -159,7 +172,7 @@
     },
     {
       "id": "gaming-01",
-      "title": "Gaming Edit 02 \u00b7 Highlight Sequencing",
+      "title": "Gaming Edit 02 · Highlight Sequencing",
       "category": "Gaming",
       "description": "Fast-paced gaming edit with beat-synced cuts, impact timing, and momentum.",
       "aspectRatio": "16:9",
@@ -172,7 +185,7 @@
     },
     {
       "id": "gaming-02",
-      "title": "Gaming Edit 03 \u00b7 Clutch Moment Pacing",
+      "title": "Gaming Edit 03 · Clutch Moment Pacing",
       "category": "Gaming",
       "description": "Tight comms pacing, punch-ins, and high-retention highlight sequencing.",
       "aspectRatio": "16:9",
@@ -185,7 +198,7 @@
     },
     {
       "id": "gaming-03",
-      "title": "Gaming Edit 04 \u00b7 Sound-Layered Clutches",
+      "title": "Gaming Edit 04 · Sound-Layered Clutches",
       "category": "Gaming",
       "description": "Clutch moment storytelling with layered sound effects and snappy transitions.",
       "aspectRatio": "16:9",
@@ -302,7 +315,7 @@
     },
     {
       "id": "shorts-04",
-      "title": "Shorts 04 \u00b7 Ranking Indian YouTubers",
+      "title": "Shorts 04 · Ranking Indian YouTubers",
       "category": "Shorts",
       "description": "Blind ranking popular Indian creators. High-velocity typography, dynamic After Effects pop-ins, and fast retention pacing.",
       "aspectRatio": "9:16",
