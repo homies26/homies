@@ -18,7 +18,16 @@ async function parseJsonResponse<T>(res: Response): Promise<T> {
   return payload as T;
 }
 
+function isLocalRuntime(): boolean {
+  if (typeof window === 'undefined') return false;
+  const host = window.location.hostname;
+  return host === 'localhost' || host === '127.0.0.1';
+}
+
 export async function fetchAuthStatus(): Promise<AuthStatus> {
+  if (!isLocalRuntime()) {
+    return { configured: true, authenticated: false };
+  }
   try {
     const res = await fetch('/api/auth/status', { cache: 'no-store', credentials: 'include' });
     if (!res.ok) {
@@ -59,6 +68,9 @@ export async function logoutAdmin(): Promise<void> {
 }
 
 export async function fetchPortfolio(): Promise<PortfolioData> {
+  if (!isLocalRuntime()) {
+    return STATIC_PORTFOLIO_DATA;
+  }
   try {
     const res = await fetch('/api/portfolio', { cache: 'no-store' });
     if (!res.ok) {

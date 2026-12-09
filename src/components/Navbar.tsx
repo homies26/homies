@@ -30,7 +30,7 @@ export function Navbar({ profile, projectCount, isAdmin, onOpenStudio }: NavbarP
           aria-label={`${profile.brandName} home`}
         >
           <img
-            src="https://files.catbox.moe/fcue5i.png"
+            src="./media/brand/homies-logo-v2.png"
             alt={profile.brandName}
             className="h-10 w-10 object-contain drop-shadow-[0_3px_8px_rgba(109,40,217,0.22)] transition-transform duration-200 group-hover:scale-105"
           />

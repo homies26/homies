@@ -1,3 +1,4 @@
+import { useEffect, useRef, useState } from 'react';
 import { ArrowUpRight, SlidersHorizontal } from 'lucide-react';
 import { motion, useReducedMotion } from 'motion/react';
 import type { HeroMediaConfig, ProfileConfig } from '../types/portfolio';
@@ -22,6 +23,17 @@ export function HeroSection({
   onOpenHeroManager,
 }: HeroSectionProps) {
   const prefersReducedMotion = useReducedMotion();
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const [isVideoReady, setIsVideoReady] = useState(false);
+
+  useEffect(() => {
+    setIsVideoReady(false);
+    const el = videoRef.current;
+    if (!el || heroMedia.mode === 'gif') return;
+    el.defaultMuted = true;
+    el.muted = true;
+    el.play().catch(() => {});
+  }, [heroMedia.mediaUrl, heroMedia.mode]);
 
   return (
     <section id="top" className="mx-auto max-w-[1060px] px-5 pt-14 pb-12 sm:px-8 sm:pt-20 sm:pb-16">
@@ -87,18 +99,41 @@ export function HeroSection({
               decoding="async"
             />
           ) : (
-            <video
-              key={heroMedia.mediaUrl}
-              src={heroMedia.mediaUrl}
-              poster={heroMedia.posterUrl}
-              autoPlay
-              loop
-              muted
-              playsInline
-              preload="auto"
-              aria-label={heroMedia.caption || 'Hero video editing showcase loop'}
-              className="h-full w-full object-cover"
-            />
+            <>
+              {heroMedia.posterUrl && (
+                <img
+                  src={heroMedia.posterUrl}
+                  alt={heroMedia.caption || 'Hero video editing showcase loop'}
+                  loading="eager"
+                  decoding="async"
+                  className="absolute inset-0 h-full w-full object-cover"
+                />
+              )}
+              <video
+                ref={videoRef}
+                key={heroMedia.mediaUrl}
+                src={heroMedia.mediaUrl}
+                poster={heroMedia.posterUrl}
+                autoPlay
+                loop
+                muted
+                playsInline
+                preload="auto"
+                onPlaying={() => setIsVideoReady(true)}
+                onLoadedData={(e) => {
+                  const el = e.currentTarget;
+                  el.defaultMuted = true;
+                  el.muted = true;
+                  if (el.paused) {
+                    el.play().catch(() => {});
+                  }
+                }}
+                aria-label={heroMedia.caption || 'Hero video editing showcase loop'}
+                className={`relative z-[1] h-full w-full object-cover transition-opacity duration-300 ${
+                  isVideoReady ? 'opacity-100' : 'opacity-0'
+                }`}
+              />
+            </>
           )}
 
           {/* Admin-only quick trigger to swap Hero GIF or video */}

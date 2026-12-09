@@ -48,9 +48,9 @@ const DEFAULT_PROJECTS: FramerProjectItem[] = [
         aspectRatio: "16:9",
         duration: "0:30",
         videoFile: "",
-        videoUrl: "https://files.catbox.moe/0i2l09.mp4",
-        thumbnail: "https://files.catbox.moe/zkl7ke.jpg",
-        hoverGif: "https://files.catbox.moe/ehfgav.gif",
+        videoUrl: "https://homies26.github.io/homies/media/projects/irl-04.mp4",
+        thumbnail: "https://homies26.github.io/homies/media/projects/irl-04.jpg",
+        hoverGif: "",
     },
     {
         title: "IRL Edit 02 · Stranger's Name Challenge",
@@ -59,8 +59,8 @@ const DEFAULT_PROJECTS: FramerProjectItem[] = [
         aspectRatio: "16:9",
         duration: "0:38",
         videoFile: "",
-        videoUrl: "https://files.catbox.moe/kxwrub.mp4",
-        thumbnail: "https://files.catbox.moe/v5upcr.webp",
+        videoUrl: "https://homies26.github.io/homies/media/projects/elevated-02.mp4",
+        thumbnail: "https://homies26.github.io/homies/media/projects/elevated-02.jpg",
         hoverGif: "",
     },
     {
@@ -70,8 +70,8 @@ const DEFAULT_PROJECTS: FramerProjectItem[] = [
         aspectRatio: "16:9",
         duration: "0:24",
         videoFile: "",
-        videoUrl: "https://files.catbox.moe/068fb8.mp4",
-        thumbnail: "https://files.catbox.moe/s462fx.webp",
+        videoUrl: "https://homies26.github.io/homies/media/projects/irl-01.mp4",
+        thumbnail: "https://homies26.github.io/homies/media/projects/irl-01.jpg",
         hoverGif: "",
     },
     {
@@ -81,8 +81,8 @@ const DEFAULT_PROJECTS: FramerProjectItem[] = [
         aspectRatio: "16:9",
         duration: "0:31",
         videoFile: "",
-        videoUrl: "https://files.catbox.moe/n1ezot.mp4",
-        thumbnail: "https://files.catbox.moe/7650q1.webp",
+        videoUrl: "https://homies26.github.io/homies/media/projects/irl-02.mp4",
+        thumbnail: "https://homies26.github.io/homies/media/projects/irl-02.jpg",
         hoverGif: "",
     },
     {
@@ -92,8 +92,8 @@ const DEFAULT_PROJECTS: FramerProjectItem[] = [
         aspectRatio: "16:9",
         duration: "0:23",
         videoFile: "",
-        videoUrl: "https://files.catbox.moe/29xcr8.mp4",
-        thumbnail: "https://files.catbox.moe/u0wrv8.webp",
+        videoUrl: "https://homies26.github.io/homies/media/projects/irl-03.mp4",
+        thumbnail: "https://homies26.github.io/homies/media/projects/irl-03.jpg",
         hoverGif: "",
     },
     {
@@ -103,9 +103,9 @@ const DEFAULT_PROJECTS: FramerProjectItem[] = [
         aspectRatio: "16:9",
         duration: "0:13",
         videoFile: "",
-        videoUrl: "https://files.catbox.moe/tric6x.mp4",
-        thumbnail: "https://files.catbox.moe/r9m391.jpg",
-        hoverGif: "https://files.catbox.moe/9pifz3.gif",
+        videoUrl: "https://homies26.github.io/homies/media/projects/irl-06.mp4",
+        thumbnail: "https://homies26.github.io/homies/media/projects/irl-06.jpg",
+        hoverGif: "",
     },
     {
         title: "IRL Edit 07 · I Tested AI Beds!",
@@ -114,9 +114,9 @@ const DEFAULT_PROJECTS: FramerProjectItem[] = [
         aspectRatio: "16:9",
         duration: "0:25",
         videoFile: "",
-        videoUrl: "https://files.catbox.moe/vqx0ci.mp4",
-        thumbnail: "https://files.catbox.moe/ameqil.jpg",
-        hoverGif: "https://files.catbox.moe/gctcso.gif",
+        videoUrl: "https://homies26.github.io/homies/media/projects/irl-07.mp4",
+        thumbnail: "https://homies26.github.io/homies/media/projects/irl-07.jpg",
+        hoverGif: "",
     },
     {
         title: "Gaming Edit 01 · Kinetic Clutch Highlights",
@@ -125,9 +125,9 @@ const DEFAULT_PROJECTS: FramerProjectItem[] = [
         aspectRatio: "16:9",
         duration: "0:22",
         videoFile: "",
-        videoUrl: "https://files.catbox.moe/l91qzo.mp4",
-        thumbnail: "https://files.catbox.moe/t29k90.jpg",
-        hoverGif: "https://files.catbox.moe/eyxjzt.gif",
+        videoUrl: "https://homies26.github.io/homies/media/projects/gaming-05.mp4",
+        thumbnail: "https://homies26.github.io/homies/media/projects/gaming-05.jpg",
+        hoverGif: "",
     },
     {
         title: "Gaming Edit 02 · Highlight Sequencing",
@@ -136,8 +136,8 @@ const DEFAULT_PROJECTS: FramerProjectItem[] = [
         aspectRatio: "16:9",
         duration: "0:30",
         videoFile: "",
-        videoUrl: "https://files.catbox.moe/55w5fz.mp4",
-        thumbnail: "https://files.catbox.moe/l4gtjs.webp",
+        videoUrl: "https://homies26.github.io/homies/media/projects/gaming-01.mp4",
+        thumbnail: "https://homies26.github.io/homies/media/projects/gaming-01.jpg",
         hoverGif: "",
     },
     {
@@ -147,19 +147,19 @@ const DEFAULT_PROJECTS: FramerProjectItem[] = [
         aspectRatio: "16:9",
         duration: "0:35",
         videoFile: "",
-        videoUrl: "https://files.catbox.moe/7uqek3.mp4",
-        thumbnail: "https://files.catbox.moe/xgau28.webp",
+        videoUrl: "https://homies26.github.io/homies/media/projects/gaming-02.mp4",
+        thumbnail: "https://homies26.github.io/homies/media/projects/gaming-02.jpg",
         hoverGif: "",
     },
     {
         title: "Gaming Edit 04 · Sound-Layered Clutches",
         category: "Gaming",
-        description: "Clutch moment storytelling with sound-layered transitions.",
+        description: "Clutch moment storytelling with layered sound effects and snappy transitions.",
         aspectRatio: "16:9",
         duration: "0:30",
         videoFile: "",
-        videoUrl: "https://files.catbox.moe/m7kgkl.mp4",
-        thumbnail: "https://files.catbox.moe/0e9yss.webp",
+        videoUrl: "https://homies26.github.io/homies/media/projects/gaming-03.mp4",
+        thumbnail: "https://homies26.github.io/homies/media/projects/gaming-03.jpg",
         hoverGif: "",
     },
     {
@@ -169,9 +169,9 @@ const DEFAULT_PROJECTS: FramerProjectItem[] = [
         aspectRatio: "16:9",
         duration: "0:30",
         videoFile: "",
-        videoUrl: "https://files.catbox.moe/cx7xof.mp4",
-        thumbnail: "https://files.catbox.moe/7f0f8x.jpg",
-        hoverGif: "https://files.catbox.moe/nzd0xg.gif",
+        videoUrl: "https://homies26.github.io/homies/media/projects/ai-edit-01.mp4",
+        thumbnail: "https://homies26.github.io/homies/media/projects/ai-edit-01.jpg",
+        hoverGif: "",
     },
     {
         title: "AI Edit 02",
@@ -180,9 +180,9 @@ const DEFAULT_PROJECTS: FramerProjectItem[] = [
         aspectRatio: "16:9",
         duration: "0:35",
         videoFile: "",
-        videoUrl: "https://files.catbox.moe/7m20rh.mp4",
-        thumbnail: "https://files.catbox.moe/q7e1lj.jpg",
-        hoverGif: "https://files.catbox.moe/eqlizg.gif",
+        videoUrl: "https://homies26.github.io/homies/media/projects/ai-edit-02.mp4",
+        thumbnail: "https://homies26.github.io/homies/media/projects/ai-edit-02.jpg",
+        hoverGif: "",
     },
     {
         title: "AI Edit 03",
@@ -191,9 +191,9 @@ const DEFAULT_PROJECTS: FramerProjectItem[] = [
         aspectRatio: "16:9",
         duration: "0:18",
         videoFile: "",
-        videoUrl: "https://files.catbox.moe/xqedzj.mp4",
-        thumbnail: "https://files.catbox.moe/17ybzr.jpg",
-        hoverGif: "https://files.catbox.moe/pvzqm5.gif",
+        videoUrl: "https://homies26.github.io/homies/media/projects/ai-edit-03.mp4",
+        thumbnail: "https://homies26.github.io/homies/media/projects/ai-edit-03.jpg",
+        hoverGif: "",
     },
     {
         title: "AI Edit 04",
@@ -202,9 +202,9 @@ const DEFAULT_PROJECTS: FramerProjectItem[] = [
         aspectRatio: "16:9",
         duration: "0:14",
         videoFile: "",
-        videoUrl: "https://files.catbox.moe/fp4rmb.mp4",
-        thumbnail: "https://files.catbox.moe/9glg20.jpg",
-        hoverGif: "https://files.catbox.moe/bg3vuk.gif",
+        videoUrl: "https://homies26.github.io/homies/media/projects/ai-edit-04.mp4",
+        thumbnail: "https://homies26.github.io/homies/media/projects/ai-edit-04.jpg",
+        hoverGif: "",
     },
     {
         title: "AI Edit 05",
@@ -213,9 +213,9 @@ const DEFAULT_PROJECTS: FramerProjectItem[] = [
         aspectRatio: "16:9",
         duration: "0:10",
         videoFile: "",
-        videoUrl: "https://files.catbox.moe/tri5ui.mp4",
-        thumbnail: "https://files.catbox.moe/lac08p.jpg",
-        hoverGif: "https://files.catbox.moe/25gqfm.gif",
+        videoUrl: "https://homies26.github.io/homies/media/projects/ai-edit-05.mp4",
+        thumbnail: "https://homies26.github.io/homies/media/projects/ai-edit-05.jpg",
+        hoverGif: "",
     },
     {
         title: "Shorts 01",
@@ -224,19 +224,19 @@ const DEFAULT_PROJECTS: FramerProjectItem[] = [
         aspectRatio: "9:16",
         duration: "0:34",
         videoFile: "",
-        videoUrl: "https://files.catbox.moe/n54wxq.mp4",
-        thumbnail: "https://files.catbox.moe/x3k27v.webp",
+        videoUrl: "https://homies26.github.io/homies/media/projects/shorts-01.mp4",
+        thumbnail: "https://homies26.github.io/homies/media/projects/shorts-01.jpg",
         hoverGif: "",
     },
     {
         title: "Shorts 02",
         category: "Shorts",
-        description: "High-retention 9:16 short-form edit with tight motion and audio rhythm.",
+        description: "High-retention 9:16 short-form tech unboxing edit with tight motion and audio rhythm.",
         aspectRatio: "9:16",
         duration: "0:31",
         videoFile: "",
-        videoUrl: "https://files.catbox.moe/bppsyg.mp4",
-        thumbnail: "https://files.catbox.moe/ewkwmd.webp",
+        videoUrl: "https://homies26.github.io/homies/media/projects/shorts-02.mp4",
+        thumbnail: "https://homies26.github.io/homies/media/projects/shorts-02.jpg",
         hoverGif: "",
     },
     {
@@ -246,8 +246,8 @@ const DEFAULT_PROJECTS: FramerProjectItem[] = [
         aspectRatio: "9:16",
         duration: "0:25",
         videoFile: "",
-        videoUrl: "https://files.catbox.moe/o7wc6t.mp4",
-        thumbnail: "https://files.catbox.moe/0qc9b2.webp",
+        videoUrl: "https://homies26.github.io/homies/media/projects/shorts-03.mp4",
+        thumbnail: "https://homies26.github.io/homies/media/projects/shorts-03.jpg",
         hoverGif: "",
     },
     {
@@ -257,9 +257,9 @@ const DEFAULT_PROJECTS: FramerProjectItem[] = [
         aspectRatio: "9:16",
         duration: "0:45",
         videoFile: "",
-        videoUrl: "https://files.catbox.moe/w7m068.mp4",
-        thumbnail: "https://files.catbox.moe/668n0g.jpg",
-        hoverGif: "https://files.catbox.moe/sazt2t.gif",
+        videoUrl: "https://homies26.github.io/homies/media/projects/shorts-04.mp4",
+        thumbnail: "https://homies26.github.io/homies/media/projects/shorts-04.jpg",
+        hoverGif: "",
     },
 ]
 
@@ -482,13 +482,13 @@ export default function VideoEditorPortfolio(
     const {
         brandName = "homies.vfx",
         monogram = "HV",
-        logoImage = "https://files.catbox.moe/fcue5i.png",
+        logoImage = "https://homies26.github.io/homies/media/brand/homies-logo-v2.png",
         role = "Video Editor & Creative Storyteller",
         heroHeadline = "I CRAFT VIDEOS & STORIES THAT HOLD ATTENTION",
         positioning = "I don't just edit videos. I create engaging visual experiences through storytelling, pacing, creative ideas, and strong editing.",
         heroMode = "video",
         heroGifOrVideoFile = "",
-        heroExternalUrl = "https://files.catbox.moe/8afc5n.mp4",
+        heroExternalUrl = "https://homies26.github.io/homies/media/projects/hero-showreel.mp4",
         heroCaption = "Video Editing Showreel",
         aboutHeading = "Video Editor & Creative Storyteller focused on retention, pacing, and ideas.",
         aboutParagraph1 = "With 1.5 years of hands-on video editing experience, I focus on turning raw footage into engaging stories that feel intentional from the very first second.",
@@ -539,11 +539,6 @@ export default function VideoEditorPortfolio(
         if (activeFilter === "Shorts") {
             return projects.filter(
                 (p) => p.category === "Shorts" || p.aspectRatio === "9:16"
-            )
-        }
-        if (activeFilter === "Elevated Edit") {
-            return projects.filter(
-                (p) => p.category === "Elevated Edit"
             )
         }
         return projects.filter((p) => p.category === activeFilter)
@@ -1052,6 +1047,7 @@ export default function VideoEditorPortfolio(
                             ) : (
                                 <video
                                     src={heroMediaSrc}
+                                    poster={!heroGifOrVideoFile ? "https://homies26.github.io/homies/media/projects/hero-showreel.jpg" : undefined}
                                     autoPlay
                                     loop
                                     muted

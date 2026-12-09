@@ -29,69 +29,78 @@ const GROUP_ORDER: ProjectCategory[] = [
 function ProjectCard({
   project,
   isUnmuted,
+  isPreviewActive,
+  onHoverChange,
+  onBecameVisible,
   onToggleAudio,
   onSelect,
 }: {
   project: ProjectItem;
   isUnmuted: boolean;
+  isPreviewActive: boolean;
+  onHoverChange: (hovering: boolean) => void;
+  onBecameVisible: (id: string, visible: boolean) => void;
   onToggleAudio: () => void;
   onSelect: (project: ProjectItem) => void;
 }) {
   const isVertical = project.aspectRatio === '9:16';
+  const cardRef = useRef<HTMLDivElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
-  const [isHovered, setIsHovered] = useState(false);
-  const [isPlaying, setIsPlaying] = useState(false);
+  const [isVideoReady, setIsVideoReady] = useState(false);
 
   useEffect(() => {
     const el = videoRef.current;
     if (!el) return;
+    el.defaultMuted = !isUnmuted;
     el.muted = !isUnmuted;
   }, [isUnmuted]);
 
-  // Play on hover or when centered in viewport on mobile/scroll
   useEffect(() => {
-    const el = videoRef.current;
-    if (!el) return;
-
-    if (isHovered) {
-      el.preload = 'auto';
-      el.play()
-        .then(() => setIsPlaying(true))
-        .catch(() => {});
-      return;
-    }
-
-    // Centered intersection observer with no preloading of offscreen videos
+    const el = cardRef.current;
+    if (!el || typeof IntersectionObserver === 'undefined') return;
     const observer = new IntersectionObserver(
       ([entry]) => {
-        if (!el) return;
-        if (entry.isIntersecting) {
-          el.preload = 'auto';
-          el.play()
-            .then(() => setIsPlaying(true))
-            .catch(() => {});
-        } else {
-          el.pause();
-          setIsPlaying(false);
-        }
+        onBecameVisible(project.id, entry.isIntersecting && entry.intersectionRatio >= 0.6);
       },
-      { threshold: 0.65 }
+      { threshold: [0, 0.6] }
     );
     observer.observe(el);
     return () => {
       observer.disconnect();
-      el.pause();
-      setIsPlaying(false);
+      onBecameVisible(project.id, false);
     };
-  }, [project.videoUrl, isHovered]);
+  }, [project.id, onBecameVisible]);
+
+  useEffect(() => {
+    const el = videoRef.current;
+    if (!el) return;
+
+    if (isPreviewActive) {
+      el.defaultMuted = !isUnmuted;
+      el.muted = !isUnmuted;
+      if (el.preload !== 'auto') {
+        el.preload = 'auto';
+      }
+      if (el.readyState >= 2) {
+        setIsVideoReady(true);
+      }
+      el.play().catch(() => {});
+    } else {
+      el.pause();
+      setIsVideoReady(false);
+    }
+  }, [isPreviewActive, isUnmuted]);
 
   return (
     <article className="group flex flex-col">
       <div
+        ref={cardRef}
         role="button"
         tabIndex={0}
-        onMouseEnter={() => setIsHovered(true)}
-        onMouseLeave={() => setIsHovered(false)}
+        onMouseEnter={() => onHoverChange(true)}
+        onMouseLeave={() => onHoverChange(false)}
+        onFocus={() => onHoverChange(true)}
+        onBlur={() => onHoverChange(false)}
         onClick={() => onSelect(project)}
         onKeyDown={(e) => {
           if (e.key === 'Enter' || e.key === ' ') {
@@ -104,20 +113,18 @@ function ProjectCard({
         }`}
         aria-label={`Open ${project.title} (${project.category}, ${project.duration})`}
       >
-        {/* Fast-loading lightweight poster image */}
+        {/* Fast-loading crisp poster image stays visible until video renders real frames */}
         {project.thumbnailUrl && (
           <img
             src={project.thumbnailUrl}
             alt={project.title}
             loading="lazy"
             decoding="async"
-            className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-300 ${
-              isPlaying ? 'opacity-0' : 'opacity-100'
-            }`}
+            className="project-card-media absolute inset-0 z-0 h-full w-full object-cover"
           />
         )}
 
-        {/* Video stream with preload="none" so page load is instant */}
+        {/* Lightweight faststart video stream: only fades in once frames are actually playing */}
         <video
           ref={videoRef}
           key={project.videoUrl}
@@ -126,21 +133,28 @@ function ProjectCard({
           loop
           muted={!isUnmuted}
           playsInline
-          preload="none"
-          className="project-card-media h-full w-full object-cover"
+          preload={isPreviewActive ? 'auto' : 'none'}
+          onPlaying={() => setIsVideoReady(true)}
+          onWaiting={() => {
+            const el = videoRef.current;
+            if (el && el.readyState < 2) setIsVideoReady(false);
+          }}
+          className={`project-card-media relative z-[1] h-full w-full object-cover transition-opacity duration-300 ${
+            isPreviewActive && isVideoReady ? 'opacity-100' : 'opacity-0'
+          }`}
         />
 
         {/* Subtle bottom gradient for corner controls */}
-        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-[#0e0c14]/65 via-[#0e0c14]/20 to-transparent" />
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 z-[2] h-16 bg-gradient-to-t from-[#0e0c14]/65 via-[#0e0c14]/20 to-transparent" />
 
         {/* Top-left category pill */}
-        <span className="pointer-events-none absolute top-3 left-3 rounded-full bg-[#171422]/75 px-2.5 py-1 text-[10px] font-bold tracking-wide text-white uppercase backdrop-blur-xs">
+        <span className="pointer-events-none absolute top-3 left-3 z-[2] rounded-full bg-[#171422]/75 px-2.5 py-1 text-[10px] font-bold tracking-wide text-white uppercase backdrop-blur-xs">
           {project.category}
         </span>
 
         {/* Top-right Sample badge only when marked as sample */}
         {project.isSample && (
-          <span className="pointer-events-none absolute top-3 right-3 rounded-full border border-white/25 bg-white/85 px-2 py-0.5 text-[10px] font-semibold text-[#171422] backdrop-blur-xs">
+          <span className="pointer-events-none absolute top-3 right-3 z-[2] rounded-full border border-white/25 bg-white/85 px-2 py-0.5 text-[10px] font-semibold text-[#171422] backdrop-blur-xs">
             Sample
           </span>
         )}
@@ -154,7 +168,7 @@ function ProjectCard({
           }}
           aria-pressed={isUnmuted}
           aria-label={isUnmuted ? `Mute audio for ${project.title}` : `Turn on audio for ${project.title}`}
-          className={`absolute bottom-3 left-3 inline-flex cursor-pointer items-center gap-1.5 rounded-full px-2.5 py-1 text-[11px] font-semibold backdrop-blur-md transition-all ${
+          className={`absolute bottom-3 left-3 z-[2] inline-flex cursor-pointer items-center gap-1.5 rounded-full px-2.5 py-1 text-[11px] font-semibold backdrop-blur-md transition-all ${
             isUnmuted
               ? 'bg-[#6d28d9] text-white shadow-[0_2px_10px_rgba(109,40,217,0.4)]'
               : 'border border-white/15 bg-[#0e0c14]/75 text-white/90 hover:bg-[#171422]'
@@ -174,7 +188,7 @@ function ProjectCard({
         </button>
 
         {/* Bottom-right duration & discreet expand icon */}
-        <div className="pointer-events-none absolute right-3 bottom-3 flex items-center gap-1.5">
+        <div className="pointer-events-none absolute right-3 bottom-3 z-[2] flex items-center gap-1.5">
           <span className="flex h-6 w-6 items-center justify-center rounded-md bg-[#0e0c14]/75 text-white/90 opacity-0 backdrop-blur-xs transition-opacity duration-200 group-hover:opacity-100">
             <Maximize2 className="h-3 w-3" aria-hidden="true" />
           </span>
@@ -209,7 +223,30 @@ export function PortfolioSection({
 }: PortfolioSectionProps) {
   const [activeFilter, setActiveFilter] = useState<'All' | ProjectCategory>('All');
   const [unmutedId, setUnmutedId] = useState<string | null>(null);
+  const [hoveredId, setHoveredId] = useState<string | null>(null);
+  const [autoPreviewId, setAutoPreviewId] = useState<string | null>(null);
+  const visibleMapRef = useRef<Set<string>>(new Set());
   const prefersReducedMotion = useReducedMotion();
+
+  const handleBecameVisible = useMemo(() => {
+    let timer: number | undefined;
+    return (id: string, visible: boolean) => {
+      if (visible) {
+        visibleMapRef.current.add(id);
+      } else {
+        visibleMapRef.current.delete(id);
+      }
+      window.clearTimeout(timer);
+      timer = window.setTimeout(() => {
+        const firstVisible = Array.from(visibleMapRef.current)[0] ?? null;
+        setAutoPreviewId(firstVisible);
+      }, 240);
+    };
+  }, []);
+
+  const activePreviewId = lightboxOpen
+    ? null
+    : (hoveredId ?? unmutedId ?? (prefersReducedMotion ? null : autoPreviewId));
 
   const availableTabs = useMemo(() => {
     const presentCategories = new Set(projects.map((p) => p.category));
@@ -271,6 +308,9 @@ export function PortfolioSection({
                 role="tab"
                 aria-selected={active}
                 onClick={() => {
+                  visibleMapRef.current.clear();
+                  setHoveredId(null);
+                  setAutoPreviewId(null);
                   setActiveFilter(tab.id);
                   setUnmutedId(null);
                 }}
@@ -326,6 +366,13 @@ export function PortfolioSection({
                     key={project.id}
                     project={project}
                     isUnmuted={!lightboxOpen && unmutedId === project.id}
+                    isPreviewActive={activePreviewId === project.id}
+                    onHoverChange={(hovering) =>
+                      setHoveredId((prev) =>
+                        hovering ? project.id : prev === project.id ? null : prev
+                      )
+                    }
+                    onBecameVisible={handleBecameVisible}
                     onToggleAudio={() =>
                       setUnmutedId((prev) => (prev === project.id ? null : project.id))
                     }

@@ -103,7 +103,7 @@ export function VideoLightboxModal({
                 controls
                 autoPlay
                 playsInline
-                preload="metadata"
+                preload="auto"
                 className="h-full w-full object-contain"
               />
             </div>

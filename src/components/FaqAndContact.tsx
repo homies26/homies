@@ -407,7 +407,7 @@ export function FaqAndContact({ profile }: FaqAndContactProps) {
           <div className="flex flex-col justify-between gap-6 sm:flex-row sm:items-center">
             <div className="flex items-start gap-3">
               <img
-                src="https://files.catbox.moe/fcue5i.png"
+                src="./media/brand/homies-logo-v2.png"
                 alt={profile.brandName}
                 className="h-9 w-9 shrink-0 object-contain drop-shadow-[0_2px_6px_rgba(109,40,217,0.18)]"
               />
