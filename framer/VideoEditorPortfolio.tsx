@@ -489,7 +489,7 @@ export default function VideoEditorPortfolio(
         heroMode = "video",
         heroGifOrVideoFile = "",
         heroExternalUrl = "https://homies26.github.io/homies/media/projects/hero-showreel.mp4",
-        heroCaption = "Video Editing Showreel",
+        heroCaption = "Video Editing Showreel · IRL, Gaming, VFX & AI Cuts",
         aboutHeading = "Video Editor & Creative Storyteller focused on retention, pacing, and ideas.",
         aboutParagraph1 = "With 1.5 years of hands-on video editing experience, I focus on turning raw footage into engaging stories that feel intentional from the very first second.",
         aboutParagraph2 = "While my core specialties are gaming videos, IRL content, and challenge-based edits, I can adapt to any editing format or custom video style you bring.",
