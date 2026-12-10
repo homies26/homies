@@ -62,7 +62,7 @@ export const STATIC_PORTFOLIO_DATA: PortfolioData = {
     "sourceVideoUrl": "./media/projects/hero-showreel.mp4",
     "posterUrl": "./media/projects/hero-showreel.jpg",
     "aspectRatio": "16:9",
-    "caption": "Video Editing Showreel · IRL, Gaming, VFX & AI Cuts",
+    "caption": "Video Editing Showreel",
     "clipStartSec": 0,
     "clipDurationSec": 11.2,
     "isSample": false
